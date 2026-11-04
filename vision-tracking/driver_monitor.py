@@ -1,6 +1,6 @@
 """
 Smart Vehicle Safety - Driver Monitoring Node
-Uses OpenCV to track facial presence and detect drowsiness or distraction[cite: 1].
+Uses OpenCV to track facial presence and detect drowsiness or distraction.
 """
 
 import cv2

@@ -1,7 +1,7 @@
 /*
  * Smart Vehicle Safety System - Core Controller
  * Hardware: Arduino UNO, MQ-3 Alcohol Sensor, SIM800L (GSM), NEO-6M (GPS), 5V Relay
- * Function: Monitors MQ-3[cite: 1], controls ignition relay lock[cite: 1], and dispatches GPS/GSM alerts[cite: 1].
+ * Function: Monitors MQ-3, controls ignition relay lock, and dispatches GPS/GSM alerts.
  */
 
 #include <SoftwareSerial.h>
@@ -10,6 +10,7 @@
 #define MQ3_PIN A0
 #define RELAY_PIN 8
 #define ALCOHOL_THRESHOLD 400
+#define EMERGENCY_CONTACT "+919876543210"  // TODO: set the real emergency contact number
 
 // Software Serial for SIM800L GSM
 SoftwareSerial gsmSerial(10, 11); // RX, TX
@@ -43,10 +44,10 @@ void loop() {
 void triggerSafetyLock() {
   Serial.println("WARNING: Impaired driver detected. Engaging ignition lock.");
   
-  // Cut off ignition power[cite: 1]
+  // Cut off ignition power
   digitalWrite(RELAY_PIN, LOW); 
   
-  // Dispatch Emergency Alert[cite: 1]
+  // Dispatch Emergency Alert
   sendEmergencySMS();
   
   // System halts until reset
@@ -61,7 +62,7 @@ void sendEmergencySMS() {
   // AT Commands to send SMS via SIM800L
   gsmSerial.println("AT+CMGF=1"); 
   delay(1000);
-  gsmSerial.println("AT+CMGS=\"+919876543210\""); // Replace with emergency contact
+  gsmSerial.print("AT+CMGS=\""); gsmSerial.print(EMERGENCY_CONTACT); gsmSerial.println("\"");
   delay(1000);
   gsmSerial.print("EMERGENCY ALERT: Impaired driving detected. Ignition locked. GPS: 13.9299 N, 75.5681 E");
   delay(100);
